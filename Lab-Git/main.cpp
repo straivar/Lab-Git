@@ -33,7 +33,7 @@ double calcY(double x, int n)
     {
         y = 1.0;
 
-        for (int i = 0; i <= n - 1; i++)
+        for (int i = 1; i <= n; i++)
         {
             y *= (i * i + i);
         }
@@ -42,9 +42,9 @@ double calcY(double x, int n)
     {
         y = 0.0;
 
-        for (int i = 0; i <= n - 1; i++)
+        for (int i = 1; i <= n; i++)
         {
-            for (int j = 0; j <= n - 1; j++)
+            for (int j = 1; j <= n; j++)
             {
                 if (i + j == 0)
                 {
