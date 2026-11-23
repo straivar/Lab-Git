@@ -59,7 +59,6 @@ double calcY(double x, int n)
     return y;
 }
 
-//Нова функція виводу підсумкового звіту
 void printReport(ostream& out, int count, int successCount, int errorCount,
     bool hasY, double minY, double maxY)
 {
@@ -79,14 +78,12 @@ void printReport(ostream& out, int count, int successCount, int errorCount,
     }
 }
 
-// вивід результату винесено в окрему функцію
 void printResult(ostream& out, int index, double x, double y)
 {
     out << index << ": x = " << x << "\t"
         << "\t y = " << y << endl;
 }
 
-// вивід помилки обчислення винесено в окрему функцію
 void printError(ostream& out, int index, double x, const char* error)
 {
     out << index << ": x = " << x << "\t"
@@ -101,7 +98,6 @@ int main()
 
     try
     {
-        //повторне введення даних при помилці
         bool inputSuccess = false;
 
         while (!inputSuccess)
@@ -124,11 +120,11 @@ int main()
                 checkValidInput();
                 checkValidParams(a, b, h, n);
 
-                inputSuccess = true;    // якщо дані коректні, виходимо з циклу
+                inputSuccess = true;
             }
             catch (const char* ex) {
-                cin.clear();             //скидаємо стан помилки потоку cin
-                cin.ignore(1000, '\n');  // очищаємо буфер від некоректних символів
+                cin.clear();
+                cin.ignore(1000, '\n');
                 cout << "Error: " << ex << "\nPlease enter the data again." << endl;
             }
         }
@@ -141,12 +137,11 @@ int main()
             answer == "Y" || answer == "YES" || answer == "Yes");
 
         ofstream fout;
-        string fileName = "results";    // назва файлу тепер зберігається у змінній
+        string fileName = "results";
 
 
         if (toFile)
         {
-            // користувач може змінити назву файлу
             cout << "The records will be saved to a file (results.txt). Change the file name? (yes/no): ";
             cin >> answer;
             if (answer == "yes" || answer == "y" || answer == "Y" || answer == "YES" || answer == "Yes") {
@@ -154,15 +149,14 @@ int main()
                 cin >> fileName;
                 checkValidInput();
             }
-            fout.open(fileName + ".txt");    // Назва тепер береться зі змінної
+            fout.open(fileName + ".txt");
             if (!fout.is_open())
             {
                 throw "Error opening file";
             }
-            fout << "Input data: a = " << a << ", b = " << b << ", h = " << h << ", n = " << n << "\nCalculation results:" << endl; // Запис введених даних у файл
+            fout << "Input data: a = " << a << ", b = " << b << ", h = " << h << ", n = " << n << "\nCalculation results:" << endl;
         }
 
-        // Ініціалізація нових змінних для підсумкового звіту
         int count = 0;
         int successC = 0;
         int errorC = 0;
@@ -175,15 +169,14 @@ int main()
             double x = a + (i - 1) * h;
             try
             {
-                count++;    // Рахуємо кількість обчислених
+                count++;
                 double y = calcY(x, n);
-                printResult(cout, i, x, y);    // Вивід через функцію
-                successC++;                // Рахуємо успішні обчислення
+                printResult(cout, i, x, y);
+                successC++;
 
                 if (toFile)
-                    printResult(fout, i, x, y);    // Запис в файл через функцію
+                    printResult(fout, i, x, y);
 
-                // Пошук мінімального та максимального y для звіту
                 if (hasY == false)
                 {
                     minY = y;
@@ -200,20 +193,20 @@ int main()
             }
             catch (const char* ex)
             {
-                printError(cout, i, x, ex);    // Вивід помилки через функцію
+                printError(cout, i, x, ex);
                 if (toFile)
-                    printError(fout, i, x, ex); // Запис помилки через функцію
-                errorC++;                  // Рахуємо помилки обчислень
+                    printError(fout, i, x, ex);
+                errorC++;
             }
         }
 
 
-        printReport(cout, count, successC, errorC, hasY, minY, maxY); // Вивід підсумкового звіту у кінці роботи програми
+        printReport(cout, count, successC, errorC, hasY, minY, maxY);
         if (toFile)
         {
-            printReport(fout, count, successC, errorC, hasY, minY, maxY); // Звіт також записується у файл
+            printReport(fout, count, successC, errorC, hasY, minY, maxY);
             fout.close();
-            cout << "Results saved to file " << fileName << ".txt" << endl;    // Тепер виводиться назва поточного файлу
+            cout << "Results saved to file " << fileName << ".txt" << endl;
         }
     }
     catch (const char* ex)
