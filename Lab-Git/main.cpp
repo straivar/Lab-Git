@@ -8,7 +8,7 @@ void checkValidInput()
 {
     if (cin.fail() || cin.peek() != '\n')
     {
-        throw "Невірне введення";
+        throw "Invalid input";
     }
 }
 
@@ -16,7 +16,7 @@ void checkValidParams(double a, double b, double h, int n)
 {
     if (b <= a || h <= 0 || n < 2)
     {
-        throw "Введені некоректні дані";
+        throw "Invalid data entered";
     }
 }
 
@@ -26,7 +26,7 @@ double calcY(double x, int n)
 
     if (n < 2)
     {
-        throw "Невірне значення n";
+        throw "Invalid value of n";
     }
 
     if (x <= 0)
@@ -48,7 +48,7 @@ double calcY(double x, int n)
             {
                 if (i + j == 0)
                 {
-                    throw "Ділення на нуль";
+                    throw "Division by zero";
                 }
 
                 y += x / (i + j);
@@ -63,19 +63,19 @@ double calcY(double x, int n)
 void printReport(ostream& out, int count, int successCount, int errorCount,
     bool hasY, double minY, double maxY)
 {
-    out << "\nЗвіт роботи програми:" << endl;
-    out << "Всього точок: " << count << endl;
-    out << "Обчислено успішно: " << successCount << endl;
-    out << "Помилок: " << errorCount << endl;
+    out << "\nProgram report:" << endl;
+    out << "Total points: " << count << endl;
+    out << "Calculated successfully: " << successCount << endl;
+    out << "Errors: " << errorCount << endl;
 
     if (hasY)
     {
-        out << "Мінімальне y: " << minY << endl;
-        out << "Максимальне y: " << maxY << endl;
+        out << "Minimum y: " << minY << endl;
+        out << "Maximum y: " << maxY << endl;
     }
     else
     {
-        out << "Жодного значення y не обчислено" << endl;
+        out << "No y value was calculated" << endl;
     }
 }
 
@@ -90,14 +90,11 @@ void printResult(ostream& out, int index, double x, double y)
 void printError(ostream& out, int index, double x, const char* error)
 {
     out << index << ": x = " << x << "\t"
-        << "\tПомилка: " << error << endl;
+        << "\tError: " << error << endl;
 }
 
 int main()
 {
-    SetConsoleOutputCP(CP_UTF8);
-    SetConsoleCP(CP_UTF8);
-
     int n;
     double a, b, h;
     string answer;
@@ -110,19 +107,19 @@ int main()
         while (!inputSuccess)
         {
             try {
-                cout << "Введіть a: ";
+                cout << "Enter a: ";
                 cin >> a;
                 checkValidInput();
 
-                cout << "Введіть b (b > a): ";
+                cout << "Enter b (b > a): ";
                 cin >> b;
                 checkValidInput();
 
-                cout << "Введіть h > 0: ";
+                cout << "Enter h > 0: ";
                 cin >> h;
                 checkValidInput();
 
-                cout << "Введіть n (n >= 2): ";
+                cout << "Enter n (n >= 2): ";
                 cin >> n;
                 checkValidInput();
                 checkValidParams(a, b, h, n);
@@ -132,11 +129,11 @@ int main()
             catch (const char* ex) {
                 cin.clear();             //скидаємо стан помилки потоку cin
                 cin.ignore(1000, '\n');  // очищаємо буфер від некоректних символів
-                cout << "Помилка: " << ex << "\nСпробуйте ввести дані ще раз." << endl;
+                cout << "Error: " << ex << "\nPlease enter the data again." << endl;
             }
         }
 
-        cout << "Записати результати у файл? (yes/no): ";
+        cout << "Save the results to a file? (yes/no): ";
         cin >> answer;
         checkValidInput();
 
@@ -150,19 +147,19 @@ int main()
         if (toFile)
         {
             // користувач може змінити назву файлу
-            cout << "Записи будуть збережені у файл(results.txt). Змінити назву файлу? (yes/no): ";
+            cout << "The records will be saved to a file (results.txt). Change the file name? (yes/no): ";
             cin >> answer;
             if (answer == "yes" || answer == "y" || answer == "Y" || answer == "YES" || answer == "Yes") {
-                cout << "Назва файлу (Приклад: my_results): ";
+                cout << "File name (Example: my_results): ";
                 cin >> fileName;
                 checkValidInput();
             }
             fout.open(fileName + ".txt");    // Назва тепер береться зі змінної
             if (!fout.is_open())
             {
-                throw "Помилка відкриття файлу";
+                throw "Error opening file";
             }
-            fout << "Вхідні дані: a = " << a << ", b = " << b << ", h = " << h << ", n = " << n << "\nРезультати обчислень:" << endl; // Запис введених даних у файл
+            fout << "Input data: a = " << a << ", b = " << b << ", h = " << h << ", n = " << n << "\nCalculation results:" << endl; // Запис введених даних у файл
         }
 
         // Ініціалізація нових змінних для підсумкового звіту
@@ -216,17 +213,17 @@ int main()
         {
             printReport(fout, count, successC, errorC, hasY, minY, maxY); // Звіт також записується у файл
             fout.close();
-            cout << "Результати записано у файл " << fileName << ".txt" << endl;    // Тепер виводиться назва поточного файлу
+            cout << "Results saved to file " << fileName << ".txt" << endl;    // Тепер виводиться назва поточного файлу
         }
     }
     catch (const char* ex)
     {
-        cout << "Помилка: " << ex << endl;
+        cout << "Error: " << ex << endl;
         return -1;
     }
     catch (...)
     {
-        cout << "Невідома помилка" << endl;
+        cout << "Unknown error" << endl;
         return -2;
     }
 
